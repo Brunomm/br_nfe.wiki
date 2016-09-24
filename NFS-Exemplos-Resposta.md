@@ -1,4 +1,4 @@
-Com o objetivo de facilitar a vida dos desenvolvedores, foi desenvolvido um padrão de resposta para cada operação realizada. A seguir veja os exemplos e quais os dados obtidos nas respostas de cada operação.
+Com o objetivo de facilitar a vida dos desenvolvedores, foi criado um padrão de resposta para cada operação realizada. A seguir veja os exemplos e quais os dados obtidos nas respostas de cada operação.
 
 ## 1. Métodos padrões
 ### 1.1. Padrão de mensagens 
