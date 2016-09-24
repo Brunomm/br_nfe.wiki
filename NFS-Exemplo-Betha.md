@@ -1,14 +1,28 @@
-# **BrNfe Exemplos**
-## **Betha Sistemas v1.0**
+# BrNfe Exemplos
 
-###**1 - CancelamentoNfs **
+Em todas as operações deve se utilizar o método `request` para enviar os dados para a prefeitura, e o método `response` terá a resposta com as informações devolvidas pela prefeitura. Veja [nesse tópico](https://github.com/Brunomm/br_nfe/wiki/NFS-Exemplos-Resposta) mais informações sobre as respostas. 
+
+```ruby
+@ws.request
+
+@response = @ws.response
+@original_response = @ws.original_response
+
+```
+
+
+## Betha Sistemas v1.0
+
+###1 - CancelaNfse
 ```ruby
 @ws = BrNfe::Service::Betha::V1::CancelaNfse.new do |record|
 	record.certificado_password = 'MINHASENHA'
 	record.certificado_path     = 'local/do/meu/certificado.pfx'
 	# record.certificado = @certificado # Se você já tem em sua app um certificado instanciado
-	record.numero_nfse          = 5525
+	# record.env = :test # Default is :production
+	record.nfe_number          = 5525
 	record.codigo_cancelamento  = 1
+	record.codigo_ibge_municipio_prestacao = 4255680
 	record.emitente = {
 		cnpj: 12345678901234,
 		inscricao_municipal: '66598-6',
@@ -19,9 +33,11 @@
 		}
 	}
 end
+
 ```
 
-###**2 - ConsultaLoteRps **
+
+### 2 - ConsultaLoteRps
 ```ruby
 @ws = BrNfe::Service::Betha::V1::ConsultaLoteRps.new do |record|
 	record.protocolo          = 'E1AS5D43ASDAS23'
@@ -37,7 +53,7 @@ end
 end
 ```
 
-###**3 - ConsultaNfsPorRps **
+### 3 - ConsultaNfsPorRps
 ```ruby
 @ws = BrNfe::Service::Betha::V1::ConsultaNfsPorRps.new do |record|
 	record.rps do |rps|
@@ -57,7 +73,7 @@ end
 end
 ```
 
-###**4 - ConsultaNfse **
+### 4 - ConsultaNfse
 ```ruby
 @ws = BrNfe::Service::Betha::V1::ConsultaNfse.new do |record|
 	record.numero_nfse  = 5525 # não obrigatório
@@ -72,7 +88,7 @@ end
 end
 ```
 
-###**5 - ConsultaSituacaoLoteRps **
+### 5 - ConsultaSituacaoLoteRps
 ```ruby
 @ws = BrNfe::Service::Betha::V1::ConsultaSituacaoLoteRps.new do |record|
 	record.protocolo = 'E1AS5D43ASDAS23'
@@ -80,7 +96,7 @@ end
 end
 ```
 
-###**6 - RecepcaoLoteRps **
+### 6 - RecepcaoLoteRps
 ```ruby
 @ws = BrNfe::Service::Betha::V1::RecepcaoLoteRps.new do |record|
 	record.certificado_password = 'MINHASENHA'
@@ -89,41 +105,98 @@ end
 	record.numero_lote_rps = 988
 	record.lote_rps        = [
 		# RPS 1
-		BrNfe::Service::Rps.new do |rps|
-			rps.destinatario = BrNfe::Service::Destinatario.new(cpf_cnpj: 123456789012, ...)
-			rps.numero       = 456
-			rps.serie        = 'SN'
-			rps.tipo         = '1'
-			rps.data_emissao = DateTime.now
-			rps.status       = '1'
-			rps.competencia  = Date.today
-			rps.valor_servicos    = '49.00'
-			rps.valor_deducoes    = '0.0'
-			rps.valor_pis         = '0.0'
-			rps.valor_cofins      = '0.0'
-			rps.valor_inss        = '0.0'
-			rps.valor_ir          = '0.0'
-			rps.valor_csll        = '0.0'
-			rps.outras_retencoes  = '0.0'
-			rps.valor_iss         = '0.98'
-			rps.aliquota          = '0.02' # = 2%
-			rps.base_calculo      = '49.00'
-			rps.desconto_incondicionado = '0.0'
-			rps.desconto_condicionado   = '0.0'
-			rps.iss_retido              = '2'
-			rps.responsavel_retencao    = ''
-			rps.item_lista_servico      = '0107'
-			rps.codigo_tributacao_municipio = '2525'
-			rps.discriminacao               = "1 MENSALIDADE PLANO LIGHT. 49,00 \n\n\n\n\nValor Aprox dos Tributos: R$ 6,59 Federal, R$ 0,00 Estadual e R$ 1,62 Municipal \n Fonte: IBPT/FECOMERCIO SC 5oi7eW"
-			rps.exigibilidade_iss = '1'
-			rps.codigo_municipio  = '4204202'
-			rps.numero_processo   = ''
-			rps.codigo_cnae       = '6202300'
-		end,
-		# RPS 2
 		BrNfe::Service::Rps.new({
-			...	
-		})
+			destinatario: {
+				cpf_cnpj:            '12345678901',
+				razao_social:        'RAZÃO SOCIAL OU NOME DA PESSOA',
+				nome_fantasia:       'NOME FANTASIA PARA PESSOA JURIDICA',
+				telefone:            '4933256644',
+				email:               'email@valido.com',
+				inscricao_municipal: '12313',
+				inscricao_estadual:  '1231351',
+				endereco:            {
+					logradouro:       'RUA ARLINDO DE NIZ',
+					numero:           456,
+					complemento:      'E',
+					bairro:           'Centro',
+					nome_municipio:   'Chaoecó',
+					codigo_municipio: '4204202',
+					uf:               'SC',
+					cep:              '89801-000',
+				}
+			},
+			# items: [BrNfe::Service::Item.new({description: "Manutenção equipamento", quantidade: 1, valor_unitario: 50})],
+			total_base_calculo_st: 0,
+			total_issqn_st: 0,
+			numero: 55,
+			serie: 'SN',
+			tipo: 1,
+			data_emissao: Date.current,
+			status: '1', # 1 = Normal, 2 = Cancelamento
+			competencia: Date.current,
+			# numero_substituicao: 54,
+			# serie_substituicao: 'SN',
+			# tipo_substituicao: '2',
+			# codigo_obra: 554,
+			# codigo_art: 223,
+			valor_total_servicos: 50.0,
+			base_calculo: 50.0,
+			deducoes: 0.0,
+			iss_retido: false,
+			total_iss_retido: 0.0,
+			total_iss: 1.0,
+			iss_aliquota: 2.0, # = 2.0%
+			valor_liquido: 50.0,
+			valor_pis: 0.0,
+			valor_cofins: 0.0,
+			valor_inss: 0.0,
+			valor_ir: 0.0,
+			valor_csll: 0.0,
+			outras_retencoes: 0.0,
+			desconto_incondicionado: 0.0,
+			desconto_condicionado: 0.0,
+			# responsavel_retencao: '1',
+			item_lista_servico: '0107',
+			# codigo_tributacao_municipio: 5456,
+			exigibilidade_iss: '01',
+			codigo_municipio: 4204202,
+			municipio_incidencia: 4204202,
+			# codigo_pais: 1058,
+			# numero_processo: 54546,
+			# outras_informacoes: 'Informações adicionais',
+			cnae_code: 6202300,
+			description: 'Descrição detalhada dos serviços'
+		}),		
+		# RPS 2
+		BrNfe::Service::Rps.new do |rps|
+			rps.destinatario         = BrNfe::Service::Destinatario.new({
+				cpf_cnpj:            '12345678901',
+				razao_social:        'NOME DA PESSOA',
+				email:               'email@valido.com',
+				endereco:            {
+					logradouro:       'RUA ARLINDO DE NIZ',
+					numero:           456,
+					bairro:           'Centro',
+					codigo_municipio: '4204202',
+					cep:              '89801-000',
+				}
+			})
+			rps.numero               = 556
+			rps.serie                = 'SN'
+			rps.tipo                 = '1'
+			rps.data_emissao         = DateTime.now
+			rps.status               = '1'
+			rps.competencia          = Date.today
+			rps.valor_total_servicos = '349.00'
+			rps.total_iss            = '6.98'
+			rps.iss_aliquota         = '0.02'
+			rps.base_calculo         = '349.00'
+			rps.iss_retido           = '2'
+			rps.item_lista_servico   = '0107'
+			rps.description          = "MENSALIDADE PLANO PRO. 349,00 \n\nValor Aprox dos Tributos: R$ 6,59 Federal, R$ 0,00 Estadual e R$ 1,62 Municipal \n Fonte: IBPT/FECOMERCIO SC 5oi7eW"
+			rps.codigo_municipio     = '4204202'
+			rps.cnae_code            = '6202300'
+		end
 	]
 end
 ```
