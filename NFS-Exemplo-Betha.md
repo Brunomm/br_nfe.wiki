@@ -16,9 +16,9 @@ Em todas as operações deve se utilizar o método `request` para enviar os dado
 ###1 - CancelaNfse
 ```ruby
 @ws = BrNfe::Service::Betha::V1::CancelaNfse.new do |record|
-	record.certificado_password = 'MINHASENHA'
-	record.certificado_path     = 'local/do/meu/certificado.pfx'
-	# record.certificado = @certificado # Se você já tem em sua app um certificado instanciado
+	record.certificate_pkcs12_password = 'MINHASENHA'
+	record.certificate_pkcs12_path     = 'local/do/meu/certificado.pfx'
+	# record.certificate_pkcs12 = @certificado # Se você já tem em sua app um certificado instanciado e aberto
 	# record.env = :test # Default is :production
 	record.nfe_number          = 5525
 	record.codigo_cancelamento  = 1
@@ -99,8 +99,8 @@ end
 ### 6 - RecepcaoLoteRps
 ```ruby
 @ws = BrNfe::Service::Betha::V1::RecepcaoLoteRps.new do |record|
-	record.certificado_password = 'MINHASENHA'
-	record.certificado_path     = 'local/do/meu/certificado.pfx'
+	record.certificate_pkcs12_password = 'MINHASENHA'
+	record.certificate_pkcs12_path     = 'local/do/meu/certificado.pfx'
 	record.emitente  = BrNfe::Service::Emitente.new(cnpj: 12345678901234, ...)
 	record.numero_lote_rps = 988
 	record.lote_rps        = [
