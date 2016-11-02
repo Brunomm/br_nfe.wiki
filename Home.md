@@ -1,6 +1,6 @@
 # Bem vindo a Wiki da br_nfe!
 
-A seguir segue as cidades e provedores hommologados;
+A seguir segue as cidades e provedores homologados;
 
 # 1. [BETHA](https://github.com/Brunomm/br_nfe/wiki/NFS-Exemplo-Betha)
 
